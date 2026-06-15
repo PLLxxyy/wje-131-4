@@ -1,6 +1,7 @@
 import { BarChartOutlined, CalendarOutlined, ContainerOutlined, DatabaseOutlined, FieldTimeOutlined } from '@ant-design/icons';
-import { Layout, Menu, Typography } from 'antd';
+import { Layout, Menu, Space, Typography } from 'antd';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NotificationCenter } from './components/common/NotificationCenter';
 import './styles.css';
 
 const { Header, Sider, Content } = Layout;
@@ -40,7 +41,10 @@ export function AppLayout() {
       <Layout>
         <Header className="app-header">
           <Typography.Text strong>东城综合体一期 · 今日现场协调会 16:30</Typography.Text>
-          <Typography.Text type="secondary">Admin / RBAC 已启用</Typography.Text>
+          <Space size={12}>
+            <NotificationCenter />
+            <Typography.Text type="secondary">Admin / RBAC 已启用</Typography.Text>
+          </Space>
         </Header>
         <Content className="app-content">
           <Outlet />

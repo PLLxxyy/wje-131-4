@@ -2,6 +2,7 @@ import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { AuditLog } from '../models/auditLog.entity';
 import { Material } from '../models/material.entity';
 import { MaterialUsage } from '../models/materialUsage.entity';
+import { Notification } from '../models/notification.entity';
 import { Project } from '../models/project.entity';
 import { SubTask } from '../models/subTask.entity';
 import { TaskPhase } from '../models/taskPhase.entity';
@@ -15,7 +16,7 @@ export function databaseConfig(): TypeOrmModuleOptions {
     username: process.env.DB_USER || 'construction_user',
     password: process.env.DB_PASSWORD || 'construction_password',
     database: process.env.DB_NAME || 'construction_tracker',
-    entities: [Project, TaskPhase, SubTask, Material, MaterialUsage, User, AuditLog],
+    entities: [Project, TaskPhase, SubTask, Material, MaterialUsage, User, AuditLog, Notification],
     synchronize: true,
     logging: false
   };

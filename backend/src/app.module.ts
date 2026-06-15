@@ -8,12 +8,14 @@ import { RequestLoggerMiddleware } from './middlewares/requestLogger.middleware'
 import { AuditLog } from './models/auditLog.entity';
 import { Material } from './models/material.entity';
 import { MaterialUsage } from './models/materialUsage.entity';
+import { Notification } from './models/notification.entity';
 import { Project } from './models/project.entity';
 import { SubTask } from './models/subTask.entity';
 import { TaskPhase } from './models/taskPhase.entity';
 import { User } from './models/user.entity';
 import { AuditRoutesModule } from './routes/audit.routes';
 import { MaterialRoutesModule } from './routes/material.routes';
+import { NotificationRoutesModule } from './routes/notification.routes';
 import { ProjectRoutesModule } from './routes/project.routes';
 import { SubTaskRoutesModule } from './routes/subTask.routes';
 import { TaskPhaseRoutesModule } from './routes/taskPhase.routes';
@@ -23,12 +25,13 @@ import { SeedService } from './services/seed.service';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot(databaseConfig()),
-    TypeOrmModule.forFeature([User, Project, TaskPhase, SubTask, Material, MaterialUsage, AuditLog]),
+    TypeOrmModule.forFeature([User, Project, TaskPhase, SubTask, Material, MaterialUsage, AuditLog, Notification]),
     ProjectRoutesModule,
     TaskPhaseRoutesModule,
     SubTaskRoutesModule,
     MaterialRoutesModule,
-    AuditRoutesModule
+    AuditRoutesModule,
+    NotificationRoutesModule
   ],
   providers: [SeedService]
 })

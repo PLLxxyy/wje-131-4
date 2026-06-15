@@ -2,14 +2,16 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { SubTask } from '../models/subTask.entity';
-import { TaskStatus } from '../types/enums';
+import { NotificationType, TaskStatus } from '../types/enums';
 import { AuditService } from './audit.service';
+import { NotificationService } from './notification.service';
 
 @Injectable()
 export class SubTaskService {
   constructor(
     @InjectRepository(SubTask) private readonly taskRepository: Repository<SubTask>,
-    private readonly auditService: AuditService
+    private readonly auditService: AuditService,
+    private readonly notificationService: NotificationService
   ) {}
 
   async findByPhase(phaseId: number) {
@@ -19,6 +21,16 @@ export class SubTaskService {
   async create(payload: Partial<SubTask>, actorId = 1) {
     const task = await this.taskRepository.save(this.taskRepository.create(payload));
     await this.auditService.record('subtask.create', 'SubTask', task.id, actorId, payload);
+    if (payload.ownerId) {
+      await this.notificationService.create(
+        payload.ownerId,
+        NotificationType.TaskAssigned,
+        '新任务分配',
+        `您被分配了新任务：${task.name}`,
+        task.id,
+        'SubTask'
+      );
+    }
     return task;
   }
 

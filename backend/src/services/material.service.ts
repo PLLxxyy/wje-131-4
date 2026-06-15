@@ -1,16 +1,21 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { Material } from '../models/material.entity';
 import { MaterialUsage } from '../models/materialUsage.entity';
+import { User } from '../models/user.entity';
+import { NotificationType, UserRole } from '../types/enums';
 import { AuditService } from './audit.service';
+import { NotificationService } from './notification.service';
 
 @Injectable()
 export class MaterialService {
   constructor(
     @InjectRepository(Material) private readonly materialRepository: Repository<Material>,
     @InjectRepository(MaterialUsage) private readonly usageRepository: Repository<MaterialUsage>,
-    private readonly auditService: AuditService
+    @InjectRepository(User) private readonly userRepository: Repository<User>,
+    private readonly auditService: AuditService,
+    private readonly notificationService: NotificationService
   ) {}
 
   async findAll() {
@@ -55,6 +60,29 @@ export class MaterialService {
     await this.materialRepository.save(material);
     const usage = await this.usageRepository.save(this.usageRepository.create(payload));
     await this.auditService.record('material.issue', 'MaterialUsage', usage.id, actorId, payload);
+
+    if (nextStock <= Number(material.minStockThreshold)) {
+      await this.sendStockWarning(material);
+    }
+
     return usage;
+  }
+
+  private async sendStockWarning(material: Material) {
+    const managers = await this.userRepository.find({
+      where: { role: In([UserRole.Admin, UserRole.ProjectManager]) }
+    });
+    const title = '库存预警';
+    const content = `材料「${material.name}」(${material.specification}) 当前库存 ${material.stockQuantity} ${material.unit}，已低于最低阈值 ${material.minStockThreshold} ${material.unit}，请及时补货`;
+    for (const user of managers) {
+      await this.notificationService.create(
+        user.id,
+        NotificationType.StockWarning,
+        title,
+        content,
+        material.id,
+        'Material'
+      );
+    }
   }
 }

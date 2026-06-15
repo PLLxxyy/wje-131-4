@@ -42,3 +42,10 @@ export enum UserRole {
   Foreman = 'Foreman',
   Worker = 'Worker'
 }
+
+export enum NotificationType {
+  TaskAssigned = 'TaskAssigned',
+  PhaseBlocked = 'PhaseBlocked',
+  PhaseUnblocked = 'PhaseUnblocked',
+  StockWarning = 'StockWarning'
+}

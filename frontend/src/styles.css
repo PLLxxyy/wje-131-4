@@ -155,6 +155,72 @@ body {
   background: #fff1f0;
 }
 
+.notification-panel {
+  width: 380px;
+}
+
+.notification-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.notification-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  cursor: pointer;
+  padding: 8px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+  background-color: #fafafa;
+}
+
+.notification-item.unread {
+  background-color: #f0f7ff;
+}
+
+.notification-item.unread:hover {
+  background-color: #e6f4ff;
+}
+
+.notification-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.unread-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff4d4f;
+  flex-shrink: 0;
+}
+
+.notification-type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  color: white;
+  font-size: 12px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.notification-content {
+  margin-top: 4px;
+}
+
 @media (max-width: 980px) {
   .metric-grid,
   .grid-two,
